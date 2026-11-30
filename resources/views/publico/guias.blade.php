@@ -10,6 +10,7 @@
         $coincide = fn ($guia) => \App\Services\Busqueda\TextoBusqueda::coincide($guia['nombre'].' '.($guia['especialidad'] ?? '').' '.($guia['talentos'] ?? '').' '.($guia['formacion'] ?? ''), $buscar);
     @endphp
     <x-publico.hero actual="Guías" antetitulo="Personas que hacen diferente el camino" titulo="El territorio se conoce mejor cuando alguien te lo comparte." descripcion="Detrás de cada recorrido hay una mirada, una historia y una forma de acompañar. Conoce a quienes compartirán contigo la experiencia." imagen="bosque-comunidades.webp" alternativo="Vegetación y árboles de un bosque" sello="Compartir también es una forma de aprender" />
+    <x-publico.fundador :compacto="true" />
     <section class="contenedor publico-equipo" data-equipo-publico>
         <div class="publico-titulo-linea"><div><p class="antetitulo"><span></span> Nuestro equipo</p><h2>Encuentra otras miradas.</h2></div><form class="publico-buscar-guia" action="{{ route('publico.guias') }}" method="GET"><label for="buscar-guia">Busca un nombre, talento o especialidad</label><div><x-icono nombre="buscar" /><input type="search" id="buscar-guia" name="buscar" value="{{ $buscar }}" maxlength="100" placeholder="¿Qué te gustaría aprender?" data-buscar-guia><button type="submit" aria-label="Buscar guía"><x-icono nombre="flecha" /></button></div></form></div>
         <p class="publico-contador" role="status" aria-live="polite"><strong data-total-guias>{{ $guias->filter($coincide)->count() }}</strong> perfiles publicados</p>

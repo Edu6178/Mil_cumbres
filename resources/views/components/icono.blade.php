@@ -9,6 +9,9 @@
         @case('descargar')
             <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>
             @break
+        @case('cancelar')
+            <circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>
+            @break
         @case('facebook')
             <path d="M14 21v-8h3l.5-4H14V7c0-1 .5-2 2-2h2V1.5A22 22 0 0 0 15 1c-3 0-5 2-5 5v3H7v4h3v8"/>
             @break

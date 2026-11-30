@@ -41,15 +41,11 @@ class Programacion extends Model
     {
         if ($this->relationLoaded('reservaciones')) {
             return (int) $this->reservaciones
-                ->filter(fn ($reservacion) => in_array(
-                    $reservacion->estado?->nombre_estado, self::ESTADOS_CON_CUPO, true
-                ))->sum('numero_personas');
+                ->filter(fn ($reservacion) => $reservacion->ocupa_cupo)->sum('numero_personas');
         }
 
         return (int) $this->reservaciones()
-            ->whereHas('estado', function ($query) {
-                $query->whereIn('nombre_estado', self::ESTADOS_CON_CUPO);
-            })
+            ->queOcupanCupo()
             ->sum('numero_personas');
     }
 

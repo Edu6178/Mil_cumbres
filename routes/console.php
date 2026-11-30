@@ -2,6 +2,14 @@
 
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
+
+Artisan::command('pre-reservas:vencer', function () {
+    $cantidad = app(\App\Services\Contenido\GestionPreReservas::class)->vencerPendientes();
+    $this->info('Pre-reservas vencidas: '.$cantidad.'. Se conservaron el historial y los pagos.');
+})->purpose('Cancelar pre-reservas cuyo plazo terminó sin confirmación ni pagos');
+
+Schedule::command('pre-reservas:vencer')->everyMinute()->withoutOverlapping();
 
 Artisan::command('equipo:superadmin {correo : Correo de una cuenta existente}', function () {
     $usuario = \App\Models\User::where('email', mb_strtolower(trim($this->argument('correo'))))->first();

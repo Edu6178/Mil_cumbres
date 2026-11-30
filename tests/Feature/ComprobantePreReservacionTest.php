@@ -65,7 +65,7 @@ class ComprobantePreReservacionTest extends TestCase
         $this->post('/pre-reservaciones', $this->datos());
         $url = session('ultima_pre_reserva.pdf');
         $this->travel(25)->hours();
-        $this->get($url)->assertForbidden()->assertSee('vigencia de 24 horas')->assertDontSee('Álvarez');
+        $this->get($url)->assertStatus(410)->assertSee('Venció el plazo')->assertSee('Crear otra pre-reservación')->assertDontSee('Álvarez');
         $this->get('/')->assertDontSee('Descargar mi pre-reserva');
     }
 

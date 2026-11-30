@@ -1,0 +1,54 @@
+[
+  {
+    "id": "miradas-milcumbres",
+    "titulo": "Mariposas, bosque y nuevas miradas",
+    "descripcion": "Entre mariposas, luz y caminos arbolados, una invitación de Mil Cumbres a detenerse, respirar y descubrir el bosque en compañía.",
+    "categoria": "Miradas de Mil Cumbres",
+    "principal": true,
+    "duracion": 24.97,
+    "ancho": 720,
+    "alto": 1280,
+    "archivo": "videos/milcumbres/momento-8f0c831eb22d24a6.mp4",
+    "portada": "videos/milcumbres/momento-8f0c831eb22d24a6.webp",
+    "publicado": true
+  },
+  {
+    "id": "sendero-compartido",
+    "titulo": "Un sendero para compartir",
+    "descripcion": "Un puente de madera y un camino entre árboles: pequeños pasos que también forman parte de la experiencia.",
+    "categoria": "Recorridos",
+    "principal": false,
+    "duracion": 13.37,
+    "ancho": 720,
+    "alto": 1280,
+    "archivo": "videos/milcumbres/momento-8885c050f05d5984.mp4",
+    "portada": "videos/milcumbres/momento-8885c050f05d5984.webp",
+    "publicado": true
+  },
+  {
+    "id": "cuidar-en-equipo",
+    "titulo": "Cuidar el bosque en equipo",
+    "descripcion": "Una pausa de la jornada de ecovoluntariado: el grupo se reúne junto a las bolsas y los materiales de la actividad.",
+    "categoria": "Ecovoluntariado",
+    "principal": false,
+    "duracion": 15.5,
+    "ancho": 720,
+    "alto": 1280,
+    "archivo": "videos/milcumbres/momento-cac96c6908fd5f37.mp4",
+    "portada": "videos/milcumbres/momento-cac96c6908fd5f37.webp",
+    "publicado": true
+  },
+  {
+    "id": "camino-del-agua",
+    "titulo": "El agua sigue su camino",
+    "descripcion": "Un vistazo al agua que corre entre rocas y vegetación. Otro ritmo para mirar de cerca el paisaje.",
+    "categoria": "Paisajes",
+    "principal": false,
+    "duracion": 4.27,
+    "ancho": 720,
+    "alto": 1280,
+    "archivo": "videos/milcumbres/momento-8edb137cc2abbce0.mp4",
+    "portada": "videos/milcumbres/momento-8edb137cc2abbce0.webp",
+    "publicado": true
+  }
+]

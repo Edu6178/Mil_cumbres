@@ -35,8 +35,8 @@ class FotografiasTest extends TestCase
     public function test_el_lote_incluye_todos_los_archivos_y_las_imagenes_existen(): void
     {
         $fotos = app(BibliotecaFotografica::class)->todas();
-        $this->assertCount(42, $fotos);
-        $this->assertSame(43, array_sum(array_map(fn ($foto) => count($foto['originales']), $fotos)));
+        $this->assertCount(42, array_filter($fotos, fn ($foto) => str_starts_with($foto['id'], 'empresa-')));
+        $this->assertSame(43, array_sum(array_map(fn ($foto) => count($foto['originales']), array_filter($fotos, fn ($foto) => str_starts_with($foto['id'], 'empresa-')))));
         foreach ($fotos as $foto) {
             $this->assertFileExists(public_path($foto['archivo']));
             $this->assertFileExists(public_path($foto['miniatura']));
@@ -47,7 +47,7 @@ class FotografiasTest extends TestCase
     public function test_los_apartados_publicos_y_toda_la_galeria_no_requieren_consultas_extra(): void
     {
         DB::enableQueryLog();
-        $this->get('/galeria')->assertOk()->assertSee('42</strong>', false)->assertSee('Cascada entre rocas')->assertSee('data-abrir-foto', false);
+        $this->get('/galeria')->assertOk()->assertSee(count(config('fotografias.fotos')).'</strong>', false)->assertSee('Cascada entre rocas')->assertSee('data-abrir-foto', false);
         $this->get('/galeria?album=aves&buscar=binoculares')->assertOk();
         $this->get('/galeria?album[]=x&buscar[]=x')->assertOk();
         $this->get('/nosotros')->assertOk()->assertSee('empresa-1795396108555.webp')->assertDontSee('bosque-portada-movil.webp');
@@ -78,11 +78,11 @@ class FotografiasTest extends TestCase
         $biblioteca = new BibliotecaFotografica;
         $this->assertSame($id, array_key_first($biblioteca->todas()));
         $this->assertSame('32% 63%', $biblioteca->foto($id)['foco']);
-        $this->assertCount(42, $biblioteca->todas());
+        $this->assertCount(count(config('fotografias.fotos')), $biblioteca->todas());
         $this->put('/administracion/fotografias/'.$id, [...$datos, 'publicada' => 0])->assertSessionHasNoErrors();
-        $this->assertCount(41, $biblioteca->todas());
+        $this->assertCount(count(config('fotografias.fotos')) - 1, $biblioteca->todas());
         $this->assertNull($biblioteca->foto($id));
-        $this->assertCount(42, $biblioteca->todas(true));
+        $this->assertCount(count(config('fotografias.fotos')), $biblioteca->todas(true));
         $this->put('/administracion/fotografias/'.$id, [...$datos, 'foco_x' => 101])->assertSessionHasErrors('foco_x');
     }
 
@@ -108,8 +108,8 @@ class FotografiasTest extends TestCase
         $foto = new UploadedFile(public_path('imagenes/empresa/empresa-1795396108432-640.webp'), 'cascada.webp', 'image/webp', null, true);
         $this->post('/administracion/fotografias', ['fotos' => [$foto], 'album' => 'recorridos'])->assertSessionHasNoErrors();
         $biblioteca = new BibliotecaFotografica;
-        $this->assertCount(42, $biblioteca->todas());
-        $this->assertCount(43, $biblioteca->todas(true));
+        $this->assertCount(count(config('fotografias.fotos')), $biblioteca->todas());
+        $this->assertCount(count(config('fotografias.fotos')) + 1, $biblioteca->todas(true));
         $id = array_key_first($biblioteca->estado()['fotos']);
         $nueva = $biblioteca->foto($id, true);
         $this->assertFalse($nueva['publicada']);

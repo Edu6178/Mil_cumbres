@@ -113,6 +113,6 @@
     <div class="detalle"><span class="pregunta">Comentarios para el recorrido</span></div>
     @foreach(explode("\n", $solicitud->personalizacion ?: 'Sin comentarios adicionales') as $parrafo)<p class="texto-largo">{{ $parrafo }}</p>@endforeach
 
-    <div class="nota"><p><strong>¿Qué sigue?</strong> @if($solicitud->estado?->nombre_estado === 'Confirmada')La reservación figura confirmada. Este acuse resume la solicitud y el importe acordado; no es un comprobante de pago.@else Mil Cumbres revisará tu solicitud y acordará la confirmación. Este acuse no es un comprobante de pago ni confirma lugares.@endif Conserva tu folio para dar seguimiento.</p></div>
+    <div class="nota"><p><strong>¿Qué sigue?</strong> @if($solicitud->estado?->nombre_estado === 'Confirmada')La reservación figura confirmada. Este acuse resume la solicitud y el importe acordado; no es un comprobante de pago.@elseif($solicitud->estado?->nombre_estado === 'Cancelada')Esta pre-reserva está cancelada. Este documento se conserva únicamente como parte del historial; no acredita una reservación vigente ni un pago.@else Mil Cumbres revisará tu solicitud y acordará la confirmación. Este acuse no es un comprobante de pago ni confirma lugares. @if($solicitud->vence_at)Plazo de la pre-reserva: {{ $solicitud->plazo_local }} (hora CDMX). Si sigue sin confirmar y sin pagos registrados al vencer el plazo, se cancela. El equipo también puede cancelarla antes.@endif @endif Conserva tu folio para dar seguimiento. El estado vigente se consulta en el enlace del resumen.</p></div>
 </body>
 </html>

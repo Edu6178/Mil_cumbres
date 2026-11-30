@@ -12,10 +12,10 @@ Route::post('/pre-reservaciones', [PreReservacionController::class, 'guardar'])
     ->name('pre-reservaciones.guardar');
 // El acuse puede descargarse sin registro, únicamente con el enlace temporal de la solicitud.
 Route::get('/pre-reservaciones/{reservacion}/comprobante.pdf', [ComprobantePreReservacionController::class, 'descargar'])
-    ->whereNumber('reservacion')->middleware(['signed', 'throttle:10,1'])
+    ->whereNumber('reservacion')->middleware(['throttle:10,1', \App\Http\Middleware\EnlacePreReserva::class])
     ->name('pre-reservaciones.pdf');
 Route::get('/pre-reservaciones/{reservacion}/resumen', [\App\Http\Controllers\Cliente\ResumenPreReservacionController::class, 'ver'])
-    ->whereNumber('reservacion')->middleware(['signed', 'throttle:20,1'])
+    ->whereNumber('reservacion')->middleware(['throttle:20,1', \App\Http\Middleware\EnlacePreReserva::class])
     ->name('pre-reservaciones.resumen');
 // Los formularios públicos solo se muestran a visitantes sin una sesión iniciada.
 Route::middleware(['guest', 'cache.headers:no_store;private;max_age=0'])->group(function () {

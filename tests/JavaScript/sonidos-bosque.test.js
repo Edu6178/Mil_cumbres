@@ -75,3 +75,19 @@ test('volver de una pestaña oculta recupera el ambiente sin repetir el botón q
     assert.equal(e.audio.state, 'running'); assert.equal(e.audio.tonos.length, 1);
     e.apuntar(e.boton()); assert.equal(e.audio.tonos.length, 2);
 });
+
+test('reproducir un video pausa el ambiente y los botones hasta que termine o se pause', async () => {
+    const e = escenario();
+    e.apuntar(e.boton());
+    e.emitir('milcumbres:video', { detail: { activo: true } });
+    assert.equal(e.fondo.paradas, 1);
+    assert.equal(e.audio.state, 'suspended');
+    assert.equal(e.control.atributos['aria-pressed'], 'true');
+    e.apuntar(e.boton());
+    assert.equal(e.audio.tonos.length, 1);
+    e.emitir('milcumbres:video', { detail: { activo: false } });
+    await Promise.resolve();
+    assert.equal(e.audio.state, 'running');
+    e.apuntar(e.boton());
+    assert.equal(e.audio.tonos.length, 2);
+});

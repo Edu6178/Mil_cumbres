@@ -6,10 +6,14 @@ document.querySelectorAll('[data-galeria-filtrable]').forEach(galeria => {
     const buscar = galeria.querySelector('[data-buscar-foto]');
     const album = galeria.querySelector('[data-album-foto]');
     const fichas = [...galeria.querySelectorAll('[data-foto-galeria]')];
+    const temas = [...galeria.querySelectorAll('[data-elegir-album]')];
     function filtrar() {
         let total = 0;
+        const cantidades = { '': 0 };
         fichas.forEach(ficha => {
-            ficha.hidden = !((!album.value || ficha.dataset.album === album.value) && coincideBusqueda(ficha.dataset.texto, buscar.value));
+            const coincide = coincideBusqueda(ficha.dataset.texto, buscar.value);
+            if (coincide) { cantidades['']++; cantidades[ficha.dataset.album] = (cantidades[ficha.dataset.album] || 0) + 1; }
+            ficha.hidden = !((!album.value || ficha.dataset.album === album.value) && coincide);
             if (!ficha.hidden) total++;
         });
         galeria.querySelector('[data-total-fotos]').textContent = total;
@@ -17,10 +21,24 @@ document.querySelectorAll('[data-galeria-filtrable]').forEach(galeria => {
         const url = new URL(location.href);
         for (const [k, v] of [['buscar', buscar.value.trim()], ['album', album.value]]) { if (v) url.searchParams.set(k, v); else url.searchParams.delete(k); }
         history.replaceState(null, '', url);
+        temas.forEach(tema => {
+            if (tema.dataset.elegirAlbum === album.value) tema.setAttribute('aria-current', 'true');
+            else tema.removeAttribute('aria-current');
+            tema.querySelector('[data-cantidad-album]').textContent = cantidades[tema.dataset.elegirAlbum] || 0;
+            const destino = new URL(tema.href);
+            if (buscar.value.trim()) destino.searchParams.set('buscar', buscar.value.trim());
+            else destino.searchParams.delete('buscar');
+            tema.href = destino;
+        });
     }
+    temas.forEach(tema => tema.addEventListener('click', evento => {
+        if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey || evento.button !== 0) return;
+        evento.preventDefault(); album.value = tema.dataset.elegirAlbum; filtrar();
+    }));
     buscar.addEventListener('input', filtrar);
     album.addEventListener('change', filtrar);
     buscar.form.addEventListener('submit', e => { e.preventDefault(); filtrar(); });
+    filtrar();
 });
 
 if (!document.querySelector('[data-editor-fotos-vista]') && document.querySelector('[data-abrir-foto]') && 'HTMLDialogElement' in window) {
@@ -52,8 +70,8 @@ if (!document.querySelector('[data-editor-fotos-vista]') && document.querySelect
         visor.querySelector('#visor-titulo').textContent = enlace.dataset.titulo;
         visor.querySelector('[data-visor-descripcion]').textContent = enlace.dataset.descripcion;
         visor.querySelector('[data-visor-album]').textContent = enlace.dataset.albumNombre || enlace.closest('figure')?.querySelector('figcaption > span')?.textContent || 'Un momento en la naturaleza';
-        // No se deduce la fecha de la carga, del nombre del archivo ni del reloj del servidor.
-        visor.querySelector('[data-visor-anio]').textContent = 'Por confirmar';
+        // Solo se muestra un año documentado; las fechas de carga no son fechas de captura.
+        visor.querySelector('[data-visor-anio]').textContent = /^\d{4}$/.test(enlace.dataset.anio || '') ? enlace.dataset.anio : 'Por confirmar';
         visor.querySelector('[data-visor-cuenta]').textContent = `${String(actual + 1).padStart(2, '0')} / ${enlaces.length}`;
         visor.querySelectorAll('[data-visor-anterior], [data-visor-siguiente]').forEach(b => { b.disabled = enlaces.length < 2; });
     }

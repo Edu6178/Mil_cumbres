@@ -8,9 +8,9 @@ const leer = clave => { try { return localStorage.getItem(clave); } catch { retu
 const guardar = (clave, valor) => { try { localStorage.setItem(clave, valor); } catch { /* Preferencia válida durante esta visita. */ } };
 const editandoFotos = !!document.querySelector('[data-editor-fotos-vista]');
 const efectos = new Set();
-let habilitado = leer('milcumbres-sonidos') === 'si';
+let habilitado = leer('milcumbres-sonidos') === 'si', videoActivo = false;
 let contexto, salida, ambiente, secuencia = 0, ultimoEfecto = -Infinity;
-const permitido = () => habilitado && !editandoFotos && !document.hidden && controles.length > 0;
+const permitido = () => habilitado && !videoActivo && !editandoFotos && !document.hidden && controles.length > 0;
 const listo = () => permitido() && contexto?.state === 'running';
 
 function actualizar() {
@@ -18,8 +18,8 @@ function actualizar() {
         boton.hidden = false;
         boton.textContent = `Sonidos: ${habilitado ? 'activados' : 'apagados'}`;
         boton.setAttribute('aria-pressed', String(habilitado));
-        boton.setAttribute('aria-label', `${habilitado ? 'Apagar' : 'Activar'} todo el audio: botones y ambiente de naturaleza`);
-        boton.title = habilitado ? 'Apaga todo el audio: botones y ambiente de naturaleza.' : 'Activa los botones y un ambiente de naturaleza a volumen muy bajo.';
+        boton.setAttribute('aria-label', `${habilitado ? 'Apagar' : 'Activar'} todo el audio: botones, ambiente y videos`);
+        boton.title = habilitado ? 'Apaga todo el audio: botones, ambiente de naturaleza y videos.' : 'Activa los botones y un ambiente de naturaleza a volumen muy bajo. El audio de los videos se activa desde su reproductor.';
     });
     const hoja = leer('milcumbres-cursor') !== 'sistema';
     raiz.classList.toggle('cursor-bosque', !!cursor && hoja);
@@ -156,6 +156,14 @@ if (controles.length && !editandoFotos) {
         if (llegada?.destino === location.href && Date.now() - llegada.instante < 5000) trasDesbloquear(() => hojas());
     } catch { /* La navegación no depende del almacenamiento de preferencias. */ }
 }
+document.addEventListener('milcumbres:video', evento => {
+    videoActivo = !!evento.detail?.activo;
+    if (videoActivo) silenciar(); else preparar();
+});
+document.addEventListener('milcumbres:audio-video', () => {
+    habilitado = true;
+    guardar('milcumbres-sonidos', 'si'); actualizar();
+});
 document.addEventListener('visibilitychange', () => { if (document.hidden) silenciar(); else preparar(); });
 window.addEventListener('pagehide', silenciar);
 window.addEventListener('pageshow', e => { if (e.persisted) preparar(); });

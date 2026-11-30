@@ -30,7 +30,9 @@ Route::prefix('administracion')->name('administracion.')
         Route::get('/finanzas', [FinanzaController::class, 'index'])->name('finanzas');
         Route::get('/ventas', [VentaController::class, 'index'])->name('ventas.indice');
         Route::get('/ventas/{reservacion}', [VentaController::class, 'mostrar'])->whereNumber('reservacion')->name('ventas.mostrar');
+        Route::get('/ventas/{reservacion}/comprobante.pdf', [\App\Http\Controllers\Cliente\ComprobantePreReservacionController::class, 'administracion'])->whereNumber('reservacion')->name('ventas.pdf');
         Route::post('/ventas/{reservacion}/confirmar', [VentaController::class, 'confirmar'])->whereNumber('reservacion')->name('ventas.confirmar');
+        Route::post('/ventas/{reservacion}/cancelar', [VentaController::class, 'cancelar'])->whereNumber('reservacion')->name('ventas.cancelar');
         Route::get('/perfil', [PerfilController::class, 'index'])->name('perfil');
         Route::post('/perfil/foto', [PerfilController::class, 'guardarFoto'])->name('perfil.guardar-foto');
         Route::get('/perfil/foto', [PerfilController::class, 'foto'])->name('perfil.foto');

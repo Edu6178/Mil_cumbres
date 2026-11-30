@@ -11,7 +11,7 @@
 <section class="formulario-prereserva" id="pre-reservacion" aria-labelledby="titulo-reservacion">
     <div class="reserva-encabezado">
         <div><p class="antetitulo"><span></span> Planea tu visita</p><h2 id="titulo-reservacion">El primer paso de tu<br><em>próxima experiencia.</em></h2></div>
-        <p>Elige una salida y cuéntanos quiénes te acompañan.<br>Podrás solicitar tu lugar sin crear una cuenta.</p>
+        <p>Elige una salida y cuéntanos quiénes te acompañan.<br>Podrás solicitar tu lugar sin crear una cuenta. La pre-reserva vence a las {{ config('pre-reservas.horas_vigencia') }} horas si sigue sin confirmar y sin pagos registrados.</p>
     </div>
 
     @if(session('success'))
@@ -22,8 +22,8 @@
     @endif
     @if($acuseDisponible)
         <div class="reserva-comprobante" aria-labelledby="titulo-comprobante">
-            <div><p class="numero-seccion">Tu última pre-reservación</p><h3 id="titulo-comprobante">Conserva el inicio de tu próxima experiencia.</h3><p>Folio <strong>{{ $ultimoAcuse['folio'] }}</strong>. Descarga el resumen con los datos de tu solicitud y de tu grupo.</p><small>El enlace estará disponible durante 24 horas. La confirmación se acuerda después con Mil Cumbres.</small></div>
-            <a class="boton boton-bosque" href="{{ $ultimoAcuse['pdf'] }}" download rel="noreferrer">Descargar mi pre-reserva <x-icono nombre="descargar" /></a>
+            <div><p class="numero-seccion">Tu última pre-reservación</p><h3 id="titulo-comprobante">Conserva el inicio de tu próxima experiencia.</h3><p>Folio <strong>{{ $ultimoAcuse['folio'] }}</strong>. Descarga el resumen con los datos de tu solicitud y de tu grupo.</p><small>El enlace estará disponible durante 24 horas, salvo cancelación previa. @if($ultimoAcuse['plazo_pre_reserva'] ?? null)Plazo de la pre-reserva: {{ $ultimoAcuse['plazo_pre_reserva'] }}.@endif La confirmación se acuerda después con Mil Cumbres.</small></div>
+            <a class="boton boton-bosque" href="{{ $ultimoAcuse['pdf'] }}" rel="noreferrer">Descargar mi pre-reserva <x-icono nombre="descargar" /></a>
         </div>
     @endif
     @if($acuseDisponible && in_array($ultimoAcuse['whatsapp_estado'] ?? '', ['aceptado', 'fallido', 'no_configurado', 'enviando'], true))

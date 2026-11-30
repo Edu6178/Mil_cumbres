@@ -26,6 +26,7 @@ class Reservacion extends Model
         'fecha_confirmacion',
         'confirmada_por',
         'tarifa_publicada', 'importe_publicado', 'unidad_cobro', 'tipo_precio', 'moneda_publicada',
+        'vence_at',
     ];
 
     protected $casts = [
@@ -37,6 +38,8 @@ class Reservacion extends Model
         'importe_publicado' => 'decimal:2',
         'cobrado' => 'decimal:2',
         'fecha_confirmacion' => 'datetime',
+        'vence_at' => 'datetime',
+        'cancelada_at' => 'datetime',
     ];
 
     public function cliente()
@@ -61,6 +64,48 @@ class Reservacion extends Model
     public function pagos()
     {
         return $this->hasMany(Pago::class, 'reservacion_id');
+    }
+
+    public function pagosVigentes()
+    {
+        // Un comprobante pendiente también requiere revisión antes de cancelar.
+        return $this->pagos()->where(fn ($q) => $q->whereNull('estado')->orWhere('estado', '!=', 'anulado'));
+    }
+
+    public function getPuedeCancelarAttribute(): bool
+    {
+        if ($this->estado?->nombre_estado !== 'Pre-reserva' || $this->fecha_confirmacion !== null) {
+            return false;
+        }
+
+        return $this->relationLoaded('pagos')
+            ? !$this->pagos->contains(fn ($pago) => $pago->estado !== 'anulado')
+            : !$this->pagosVigentes()->exists();
+    }
+
+    public function getPlazoAgotadoAttribute(): bool
+    {
+        return $this->vence_at !== null && $this->vence_at->lte(now()) && $this->puede_cancelar;
+    }
+
+    public function getPlazoLocalAttribute(): ?string
+    {
+        return $this->vence_at?->copy()->timezone(config('pre-reservas.zona_horaria'))->format('d/m/Y · H:i');
+    }
+
+    public function getOcupaCupoAttribute(): bool
+    {
+        return $this->estado?->nombre_estado === 'Confirmada'
+            || ($this->estado?->nombre_estado === 'Pre-reserva' && !$this->plazo_agotado);
+    }
+
+    public function scopeQueOcupanCupo($consulta)
+    {
+        return $consulta->where(fn ($q) => $q
+            ->whereHas('estado', fn ($estado) => $estado->where('nombre_estado', 'Confirmada'))
+            ->orWhere(fn ($pre) => $pre->whereHas('estado', fn ($estado) => $estado->where('nombre_estado', 'Pre-reserva'))
+                ->where(fn ($vigencia) => $vigencia->whereNull('vence_at')->orWhere('vence_at', '>', now())
+                    ->orWhereNotNull('fecha_confirmacion')->orWhereHas('pagosVigentes'))));
     }
 
     // Recupera a los acompañantes del grupo usando la relación que ya existe en la base.

@@ -58,7 +58,7 @@ class WhatsAppPreReservaTest extends TestCase
         $this->get(str_replace('/1/resumen', '/2/resumen', $url))->assertForbidden();
         $this->get('/pre-reservaciones/1/resumen')->assertForbidden();
         $this->travel(25)->hours();
-        $this->get($url)->assertForbidden()->assertDontSee('Ana');
+        $this->get($url)->assertStatus(410)->assertSee('Venció el plazo')->assertDontSee('Ana');
         $this->assertDatabaseCount('pagos', 0);
     }
 

@@ -27,9 +27,10 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Un enlace vencido del acuse recibe una explicación propia, sin confundirlo con permisos de administración.
         $exceptions->render(function (InvalidSignatureException $error, Request $request) {
-            if ($request->routeIs('pre-reservaciones.pdf')) {
+            if ($request->routeIs('pre-reservaciones.pdf', 'pre-reservaciones.resumen')) {
                 return response()->view('errors.comprobante', [], 403)
-                    ->header('Cache-Control', 'private, no-store, max-age=0');
+                    ->withHeaders(['Cache-Control' => 'private, no-store, max-age=0',
+                        'Referrer-Policy' => 'no-referrer', 'X-Robots-Tag' => 'noindex, nofollow']);
             }
         });
 

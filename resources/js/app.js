@@ -6,6 +6,8 @@ import './movimiento.js';
 import './ambiente-bosque.js';
 import './bienvenida-bosque.js';
 import './fotografias.js';
+import './videos-galeria.js';
+import './fundador.js';
 if (document.querySelector('[data-editor-fotos-vista]')) import('./editor-vista-fotos.js');
 
 // El carrusel comparte los perfiles existentes y se descarga solo donde se muestra.

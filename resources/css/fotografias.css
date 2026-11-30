@@ -24,8 +24,13 @@
 .momentos-controles button:disabled { opacity: .35; cursor: default; }
 .galeria-introduccion { padding-bottom: 45px; }
 .galeria-introduccion > .antetitulo { margin-top: 38px; }
-.galeria-introduccion > p:last-child { color: #7b8573; margin-top: 25px; max-width: 500px; line-height: 1.9; font-size: 14px; }
+.galeria-introduccion > p:not(.antetitulo) { color: #7b8573; margin-top: 25px; max-width: 500px; line-height: 1.9; font-size: 14px; }
 .galeria-editorial { padding-bottom: 65px; }
+.galeria-temas { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-block: 0 25px; margin-bottom: 25px; border-bottom: 1px solid var(--borde); }
+.galeria-temas a { display: inline-flex; align-items: center; gap: 9px; padding-block: 9px; border-bottom: 2px solid transparent; font-size: 13px; color: var(--texto-suave); }
+.galeria-temas a:hover, .galeria-temas a[aria-current] { color: var(--bosque); border-bottom-color: var(--tierra); }
+.galeria-temas span { font-size: 11px; color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+.vista-editor-fotos .galeria-temas { display: none; }
 .galeria-filtros { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 18px; padding: 22px; border: 1px solid #dde3d4; background: #f0f2e9; border-radius: 10px; }
 .galeria-filtros label { display: grid; flex: 1; min-width: 190px; gap: 9px; color: #344f41; font-size: 12px; }
 .galeria-filtros input, .galeria-filtros select { min-height: 46px; width: 100%; border: 1px solid #d4ddc9; border-radius: 5px; padding: 11px 14px; background: #fffefa; color: #344f41; font: inherit; }

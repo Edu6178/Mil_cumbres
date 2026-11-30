@@ -1,0 +1,61 @@
+.publico-fundador { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); gap: clamp(32px, 7vw, 95px); align-items: center; padding-block: 80px; }
+.fundador-marco { position: relative; width: 100%; max-width: 470px; padding: 17px; border: 1px solid #bbc6ac; border-radius: 140px 22px 100px 22px; background: linear-gradient(145deg, #e9edde, #f8f7f2 65%, #e6e9d9); box-shadow: 0 20px 55px #193e3410; perspective: 1300px; }
+.fundador-ramas { position: absolute; inset: -13px; width: calc(100% + 26px); height: calc(100% + 26px); color: #6c8259; pointer-events: none; z-index: 3; }
+.fundador-sello { position: absolute; top: 16px; right: 22px; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #b9c5ab; border-radius: 50%; color: #647a52; background: #f8f7f2; z-index: 3; }
+.fundador-sello svg { width: 25px; height: 25px; }
+.fundador-retrato { position: relative; width: 100%; margin: 0; background: #111; border-radius: 125px 10px 75px 10px; overflow: hidden; }
+.fundador-retrato img { width: 100%; height: auto; aspect-ratio: .85; object-fit: cover; }
+.fundador-retrato figcaption { padding: 15px 24px; color: #f8f7f2; background: var(--bosque); font-size: 12px; letter-spacing: .5px; }
+.fundador-datos { padding: 36px 27px 28px; margin-top: 20px; border-radius: 125px 10px 75px 10px; background: var(--bosque); color: #f8f7f2; }
+.fundador-datos > .antetitulo { color: #becba9; font-size: 9px; letter-spacing: 1px; }
+.fundador-datos h3 { margin-top: 20px; font: 400 clamp(30px, 3.5vw, 44px)/1.1 var(--serif); letter-spacing: -1px; }
+.fundador-datos h3 em { color: #d2deb8; }
+.fundador-datos dl { display: grid; gap: 16px; margin-top: 24px; }
+.fundador-datos dl > div { border-top: 1px solid #ffffff25; padding-top: 12px; }
+.fundador-datos dt { font: 400 24px/1.1 var(--serif); color: #e6d3aa; }
+.fundador-datos dd { margin: 5px 0 0; font-size: 12px; line-height: 1.6; color: #d7dfd0; }
+.fundador-datos-pie { margin-top: 20px; font-size: 11px; line-height: 1.7; color: #bfcdb4; }
+.fundador-voltear { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 6px 0; border: 0; background: transparent; color: var(--bosque); font: inherit; font-size: 12px; cursor: pointer; }
+.fundador-voltear[hidden] { display: none; }
+.fundador-voltear svg { width: 17px; height: 17px; }
+.fundador-voltear:focus-visible { outline: 2px solid var(--tierra); outline-offset: 5px; border-radius: 6px; }
+.fundador-interactivo { cursor: pointer; }
+.fundador-interactivo .fundador-giro { display: grid; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.2,.65,.2,1); }
+.fundador-interactivo .fundador-retrato, .fundador-interactivo .fundador-datos { grid-area: 1/1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.fundador-interactivo .fundador-datos { margin-top: 0; transform: rotateY(180deg); }
+.fundador-volteado .fundador-giro { transform: rotateY(180deg); }
+.fundador-interactivo .fundador-retrato { display: flex; flex-direction: column; }
+.fundador-interactivo .fundador-retrato img { flex: 1; min-height: 0; }
+.fundador-hojas { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; z-index: 4; }
+.fundador-hojas > span { position: absolute; top: -15px; color: #77905d; opacity: 0; animation: fundador-hoja 9s linear infinite; animation-play-state: paused; }
+.fundador-hojas svg { width: 11px; height: 11px; }
+.fundador-hojas > span:nth-child(1) { left: 5%; animation-delay: -2s; }
+.fundador-hojas > span:nth-child(2) { left: 28%; animation-delay: -6s; }
+.fundador-hojas > span:nth-child(3) { left: 66%; animation-delay: -4s; }
+.fundador-hojas > span:nth-child(4) { left: 88%; animation-delay: -8s; }
+.fundador-hojas > span:nth-child(5) { left: 48%; animation-delay: -1s; }
+.fundador-visible .fundador-hojas > span { animation-play-state: running; }
+@keyframes fundador-hoja { 0% { transform: translate(0, 0) rotate(-20deg); opacity: 0; } 12% { opacity: .36; } 70% { opacity: .28; } 100% { transform: translate(30px, 580px) rotate(160deg); opacity: 0; } }
+.fundador-relato h2 { font-size: clamp(33px, 4vw, 53px); letter-spacing: -1.8px; }
+.fundador-relato > p:not(.antetitulo) { margin-top: 20px; color: var(--texto-suave); font-size: 15px; line-height: 1.85; }
+.fundador-relato > .fundador-formacion { color: var(--tierra); font-weight: 600; font-size: 13px; }
+.fundador-relato > .fundador-trayectoria { padding-block: 18px; border-block: 1px solid var(--borde); color: var(--bosque); }
+.fundador-enlaces { display: flex; flex-direction: column; align-items: flex-start; gap: 17px; margin-top: 26px; }
+.fundador-enlaces a { font-size: 12px; }
+.publico-fundador-compacto { grid-template-columns: minmax(0, .6fr) minmax(0, 1.5fr); padding-block: 60px; border-bottom: 1px solid var(--borde); }
+.publico-fundador-compacto .fundador-marco { max-width: 330px; border-top-left-radius: 100px; padding: 12px; }
+.publico-fundador-compacto .fundador-retrato, .publico-fundador-compacto .fundador-datos { border-top-left-radius: 85px; }
+.publico-fundador-compacto .fundador-datos { padding: 32px 20px 22px; }
+.publico-fundador-compacto .fundador-datos h3 { font-size: 31px; }
+.publico-fundador-compacto .fundador-datos dl { gap: 12px; }
+.publico-fundador-compacto .fundador-datos dt { font-size: 20px; }
+html[data-movimiento='suaves'] .fundador-hojas > span, html[data-movimiento='sin'] .fundador-hojas > span, .vista-editor-fotos .fundador-hojas > span { animation: none; }
+html[data-movimiento='suaves'] .fundador-giro { transition-duration: .25s; }
+html[data-movimiento='sin'] .fundador-giro { transition: none; }
+.vista-editor-fotos .fundador-datos { display: none; }
+@media (prefers-reduced-motion: reduce) { .fundador-hojas > span { animation: none; } .fundador-interactivo .fundador-giro { transition: none; } }
+@media (max-width: 760px) {
+    .publico-fundador, .publico-fundador-compacto { grid-template-columns: minmax(0, 1fr); padding-block: 45px; gap: 30px; }
+    .publico-fundador .fundador-marco { max-width: 400px; margin-inline: auto; }
+    .fundador-relato h2 { letter-spacing: -1px; }
+}

@@ -193,6 +193,7 @@ class PreReservacionController extends Controller
                 'programacion_id' => $programacion->id,
                 'estado_reservacion_id' => $estado->id,
                 'fecha_solicitud' => now(),
+                'vence_at' => now()->addHours(config('pre-reservas.horas_vigencia')),
                 'numero_personas' => $datos['numero_personas'],
                 'edad_responsable' => $datos['edad'] ?? null,
                 'tipo_grupo' => $datos['tipo_grupo'] ?? null,
@@ -232,6 +233,7 @@ class PreReservacionController extends Controller
             'folio' => $reservacion->folio,
             'pdf' => URL::temporarySignedRoute('pre-reservaciones.pdf', $vencimiento, ['reservacion' => $reservacion->id]),
             'vence' => $vencimiento->timestamp,
+            'plazo_pre_reserva' => $reservacion->plazo_local.' (hora CDMX)',
             'resumen' => $resumen,
             'whatsapp_estado' => $estadoWhatsApp,
         ]);

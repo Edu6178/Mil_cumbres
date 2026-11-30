@@ -5,6 +5,7 @@
         <p class="antetitulo"><span></span> Una mirada al paisaje</p>
         <h1>Créditos fotográficos.</h1>
         <p>Las fotografías de recorridos, naturaleza y momentos compartidos fueron proporcionadas por Mil Cumbres para esta propuesta.</p>
+        <p>El perfil profesional y el retrato de Alejandro López Marcos se incorporan con el material compartido por Mil Cumbres. Su trayectoria se puede consultar en <a class="enlace-texto" href="{{ config('equipo-publico.fundador.linkedin') }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
         <p>Conoce la colección en la <a class="enlace-texto" href="{{ route('publico.galeria') }}">galería de momentos <x-icono nombre="flecha" /></a>.</p>
         <h2 style="margin-top: 30px">Retratos de referencia</h2><p>Se conservan las imágenes de los perfiles de muestra mientras se cuenta con la información autorizada del equipo.</p>
         <div class="publico-tres-columnas" style="margin-block: 30px">

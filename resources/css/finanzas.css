@@ -66,5 +66,42 @@
 .fin-barra i { display: block; height: 100%; background: #789269; border-radius: 5px; }
 .fin-tabla-datos { margin-top: 20px; font-size: 12px; }
 .fin-tabla-datos summary { color: var(--adm-tierra); padding: 15px 25px; border-top: 1px solid var(--adm-borde); }
+
+/* Detalle de solicitudes: las acciones comparten la misma cabecera y espaciado del panel. */
+.fin-herramientas-solicitud { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.fin-panel-contenido { display: grid; justify-items: start; gap: 12px; padding: 22px 25px; font-size: 12px; line-height: 1.8; }
+.fin-panel-contenido > p { max-width: 66ch; }
+.fin-motivo-interno { width: 100%; padding-top: 15px; border-top: 1px solid var(--adm-borde); overflow-wrap: anywhere; }
+.fin-motivo-interno > span { display: block; margin-bottom: 6px; color: var(--adm-suave); font-size: 10px; }
+.fin-plazo-solicitud { gap: 5px; }
+.fin-plazo-solicitud > span { color: var(--adm-suave); font-size: 10px; }
+.fin-plazo-solicitud > strong { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.3px; }
+.fin-plazo-solicitud > small { color: var(--adm-suave); font-size: 10px; }
+.fin-plazo-solicitud > p { margin-top: 10px; }
+.fin-cancelacion { border-color: #e6d8cd; }
+.fin-cancelacion-cabecera { display: flex; align-items: center; gap: 14px; min-height: 92px; padding: 21px 25px; list-style: none; cursor: pointer; transition: background .18s ease; }
+.fin-cancelacion-cabecera::-webkit-details-marker { display: none; }
+.fin-cancelacion-cabecera:hover { background: #fbf5ee; }
+.fin-cancelacion-cabecera:focus-visible { outline-offset: -4px; border-radius: 9px; }
+.fin-cancelacion-icono { display: grid; place-items: center; width: 39px; height: 39px; flex: 0 0 39px; border: 1px solid #ecd7c9; border-radius: 11px; background: #f7eee5; color: #a05a3f; }
+.fin-cancelacion-icono .icono { width: 20px; height: 20px; }
+.fin-cancelacion-titulo { display: grid; gap: 4px; min-width: 0; flex: 1; }
+.fin-cancelacion-titulo strong { color: #8e4d35; font-size: 13px; font-weight: 600; line-height: 1.5; }
+.fin-cancelacion-titulo small { color: var(--adm-suave); font-size: 11px; line-height: 1.6; }
+.fin-cancelacion-flecha { width: 16px; height: 16px; color: #9a806a; transform: rotate(90deg); transition: transform .2s ease; }
+.fin-cancelacion[open] > summary { background: #fbf5ee; border-bottom: 1px solid #eadfd5; }
+.fin-cancelacion[open] .fin-cancelacion-flecha { transform: rotate(270deg); }
+.fin-cancelacion-formulario { gap: 20px; }
+.fin-cancelacion-aviso { display: flex; align-items: flex-start; gap: 10px; padding: 13px 14px; border: 1px solid #e8e4d6; border-radius: 7px; background: #f5f4eb; }
+.fin-cancelacion-aviso > .icono { width: 17px; height: 17px; margin-top: 2px; color: #93815c; }
+.fin-cancelacion-aviso p { font-size: 12px; line-height: 1.8; color: #6f725f; }
+.fin-cancelacion-aviso strong { font-weight: 600; color: #4d5f4c; }
+.fin-cancelacion-formulario textarea { min-height: 96px; }
+.fin-cancelacion-confirmacion { padding: 12px 14px; border: 1px solid var(--adm-borde); border-radius: 7px; background: #f6f7f0; }
+.fin-boton-cancelar { min-height: 46px; background: #a65339; border-color: #a65339; color: #fffaf4; }
+.fin-boton-cancelar:hover:not(:disabled) { background: #8f432d; border-color: #8f432d; }
+.fin-cancelacion-pie { text-align: center; color: var(--adm-suave); font-size: 10px; line-height: 1.6; }
+@media (max-width: 650px) { .fin-cancelacion-cabecera { padding: 18px 20px; gap: 11px; } .fin-panel-contenido { padding: 20px 22px; } .fin-cancelacion-confirmacion { padding: 11px 12px; } }
+@media (prefers-reduced-motion: reduce) { .fin-cancelacion-cabecera, .fin-cancelacion-flecha { transition: none; } }
 @media (max-width: 1100px) { .fin-distribucion { grid-template-columns: minmax(0, 1fr); } .fin-indicadores { gap: 12px; } .fin-indicador { padding: 20px; } }
 @media (max-width: 650px) { .fin-dos-paneles, .fin-indicadores, .fin-datos { grid-template-columns: minmax(0, 1fr); } .fin-formulario, .fin-datos { padding: 22px; } .fin-resumen { padding: 25px; } .fin-grafico { padding: 20px; } .fin-campos { grid-template-columns: minmax(0, 1fr); } .fin-movimiento { flex-wrap: wrap; padding: 20px; } .fin-movimiento > span:nth-child(2) { text-align: left; } .fin-distribucion { gap: 20px; } }

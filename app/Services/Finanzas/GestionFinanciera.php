@@ -27,6 +27,9 @@ class GestionFinanciera
             if ($venta->estado?->nombre_estado !== 'Pre-reserva') {
                 $this->rechazar('venta', 'Solo una pre-reservación pendiente puede convertirse en venta.');
             }
+            if ($venta->plazo_agotado) {
+                $this->rechazar('venta', 'El plazo de esta pre-reserva ya venció. Es necesario registrar una solicitud nueva.');
+            }
             if (!in_array($programacion->estado, ['programada', 'activo'], true)
                 || !$programacion->fecha_inicio->isFuture()
                 || !$programacion->servicioRegion?->region?->disponibilidad
